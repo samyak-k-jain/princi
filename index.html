@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: a single light world. Plum ink on ivory, gold used sparingly.
+   Layout idea: centred single column, with two-up people cards and a vertical timeline. */
+:root {
+  --ivory: #f7f4ef;
+  --paper: #fffdf9;
+  --ink: #3b1f2b;
+  --muted: #6e5d66;
+  --gold: #a9834a;
+  --blush: #efe2e0;
+  --line: #d9cbc4;
+  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-body: "Karla", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  color-scheme: light;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--ink); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+section { padding: 72px 0; }
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+  margin: 0 0 16px;
+}
+h2 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
+h3 { font-size: 1.6rem; }
+p { margin: 0 0 16px; max-width: 65ch; }
+.center { text-align: center; }
+.center p { margin-left: auto; margin-right: auto; }
+.rule {
+  width: 64px; height: 1px; background: var(--gold);
+  margin: 24px auto; border: 0;
+}
+
+/* Hero */
+.hero {
+  min-height: 0;
+  padding: 96px 0 80px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.hero h1 {
+  font-size: clamp(3.2rem, 9vw, 5.6rem);
+  font-style: italic;
+  margin-bottom: 8px;
+}
+.hero .names-join { font-family: var(--font-display); font-size: 1.6rem; color: var(--gold); display: block; margin: 4px 0; }
+.hero .meta { font-size: 1.05rem; color: var(--muted); margin-top: 20px; }
+.btn {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 14px 28px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn .arrow { margin-left: 8px; }
+
+/* Welcome */
+.welcome p { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.6; margin-left: auto; margin-right: auto; }
+
+/* Families */
+.people { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+.person {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 36px 24px;
+  text-align: center;
+}
+.person .role { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.person h3 { font-size: 2.1rem; font-style: italic; margin-bottom: 12px; }
+.person .parents { font-size: 0.95rem; color: var(--muted); margin: 0; }
+
+/* Photos */
+.photo-placeholder {
+  aspect-ratio: 4 / 5;
+  background: linear-gradient(160deg, var(--blush), #d8c3c0);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink); font-family: var(--font-display); font-style: italic; font-size: 1.2rem;
+}
+.feature { margin: 0 auto; max-width: 620px; }
+.feature .photo-placeholder { aspect-ratio: 16 / 10; }
+.feature figcaption, .gallery figcaption { font-family: var(--font-display); font-style: italic; color: var(--muted); margin-top: 10px; text-align: center; }
+
+/* Story */
+.story { background: var(--blush); }
+.story p { font-size: 1.05rem; }
+.sign { font-family: var(--font-display); font-style: italic; font-size: 1.5rem; margin-top: 24px; }
+
+/* Countdown */
+.countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 32px; }
+.unit { background: var(--paper); border: 1px solid var(--line); padding: 20px 8px; }
+.unit .num { font-family: var(--font-display); font-size: 2.8rem; line-height: 1; font-variant-numeric: tabular-nums; display: block; }
+.unit .lbl { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.date-line { font-family: var(--font-display); font-size: 1.3rem; margin-top: 20px; }
+
+/* Gallery */
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 40px; }
+.gallery figure { margin: 0; min-width: 0; }
+
+/* Events */
+.timeline { list-style: none; padding: 0; margin: 40px 0 0; position: relative; }
+.timeline li {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 28px;
+  margin-bottom: 20px;
+  display: grid;
+  gap: 8px;
+}
+.timeline .num { font-family: var(--font-display); font-size: 1.1rem; color: var(--gold); }
+.timeline h3 { margin: 0; }
+.timeline p { margin: 0; color: var(--muted); }
+.details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; font-size: 0.95rem; }
+.details dt { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+.details dd { margin: 2px 0 0; }
+
+/* Venue */
+.venue { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.venue .address { font-size: 1.05rem; margin-bottom: 24px; }
+
+/* Closing */
+.closing { padding: 88px 0 56px; }
+.closing h2 { font-style: italic; }
+.top-link { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; }
+footer {
+  padding: 24px 0 40px;
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  section { padding: 56px 0; }
+  .people { grid-template-columns: 1fr; }
+  .countdown { grid-template-columns: repeat(2, 1fr); }
+  .details { grid-template-columns: 1fr; gap: 10px; }
+  .hero { padding: 72px 0 60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- EDIT: every [bracketed] value below is a placeholder. The countdown reads WEDDING_DATE in the script at the bottom. -->
+
+<header class="hero center" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Together with their families</p>
+    <h1>[Partner One]<span class="names-join">&amp;</span>[Partner Two]</h1>
+    <hr class="rule">
+    <p class="meta">[Day], [Date] &middot; [Time]<br>[Venue Name], [City]</p>
+    <a class="btn" href="#welcome">Open invitation <span class="arrow">&rarr;</span></a>
+  </div>
+</header>
+
+<section id="welcome" class="welcome center">
+  <div class="wrap">
+    <p class="eyebrow">With joy and blessings</p>
+    <h2>We would love for you to join us</h2>
+    <p>[A short welcome message in your own words. Two or three sentences about the day, the families, and why you are glad the guest is coming.]</p>
+  </div>
+</section>
+
+<section class="center" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">The families</p>
+    <div class="people">
+      <article class="person">
+        <p class="role">The Bride</p>
+        <h3>[Bride Name]</h3>
+        <p class="parents">Daughter of [Father&rsquo;s Name] &amp; [Mother&rsquo;s Name]</p>
+      </article>
+      <article class="person">
+        <p class="role">The Groom</p>
+        <h3>[Groom Name]</h3>
+        <p class="parents">Son of [Father&rsquo;s Name] &amp; [Mother&rsquo;s Name]</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <figure class="feature">
+      <div class="photo-placeholder" role="img" aria-label="Feature photo placeholder">Feature photo</div>
+      <figcaption>[Caption for the feature photo]</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="story center">
+  <div class="wrap">
+    <p class="eyebrow">Our story</p>
+    <h2>How it began</h2>
+    <p>[Tell the story in a few short paragraphs: how you met, what you enjoy together, and what this day means to you.]</p>
+    <p>[A second short paragraph if you want one.]</p>
+    <p class="sign">With love, [Partner One] &amp; [Partner Two]</p>
+  </div>
+</section>
+
+<section class="center">
+  <div class="wrap">
+    <p class="eyebrow">Counting down</p>
+    <h2>Until we celebrate</h2>
+    <div class="countdown" id="countdown" aria-live="polite">
+      <div class="unit"><span class="num" id="d">00</span><span class="lbl">Days</span></div>
+      <div class="unit"><span class="num" id="h">00</span><span class="lbl">Hours</span></div>
+      <div class="unit"><span class="num" id="m">00</span><span class="lbl">Minutes</span></div>
+      <div class="unit"><span class="num" id="s">00</span><span class="lbl">Seconds</span></div>
+    </div>
+    <p class="date-line" id="date-line">[Date and time]</p>
+  </div>
+</section>
+
+<section class="center" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Moments</p>
+    <h2>Gallery</h2>
+    <div class="gallery">
+      <figure>
+        <div class="photo-placeholder" role="img" aria-label="Photo 1 placeholder">Photo 1</div>
+        <figcaption>[Caption]</figcaption>
+      </figure>
+      <figure>
+        <div class="photo-placeholder" role="img" aria-label="Photo 2 placeholder">Photo 2</div>
+        <figcaption>[Caption]</figcaption>
+      </figure>
+      <figure>
+        <div class="photo-placeholder" role="img" aria-label="Photo 3 placeholder">Photo 3</div>
+        <figcaption>[Caption]</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="center" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Celebrations</p>
+    <h2>The events</h2>
+    <ol class="timeline" style="text-align:left">
+      <li>
+        <span class="num">01</span>
+        <h3>[Event One, e.g. Welcome Dinner]</h3>
+        <p>[One line describing the event and dress code.]</p>
+        <dl class="details">
+          <div><dt>Date</dt><dd>[Date]</dd></div>
+          <div><dt>Time</dt><dd>[Time]</dd></div>
+          <div><dt>Venue</dt><dd>[Venue]</dd></div>
+        </dl>
+      </li>
+      <li>
+        <span class="num">02</span>
+        <h3>[Event Two]</h3>
+        <p>[One line describing the event.]</p>
+        <dl class="details">
+          <div><dt>Date</dt><dd>[Date]</dd></div>
+          <div><dt>Time</dt><dd>[Time]</dd></div>
+          <div><dt>Venue</dt><dd>[Venue]</dd></div>
+        </dl>
+      </li>
+      <li>
+        <span class="num">03</span>
+        <h3>[Event Three]</h3>
+        <p>[One line describing the event.]</p>
+        <dl class="details">
+          <div><dt>Date</dt><dd>[Date]</dd></div>
+          <div><dt>Time</dt><dd>[Time]</dd></div>
+          <div><dt>Venue</dt><dd>[Venue]</dd></div>
+        </dl>
+      </li>
+      <li>
+        <span class="num">04</span>
+        <h3>[Event Four]</h3>
+        <p>[One line describing the event.]</p>
+        <dl class="details">
+          <div><dt>Date</dt><dd>[Date]</dd></div>
+          <div><dt>Time</dt><dd>[Time]</dd></div>
+          <div><dt>Venue</dt><dd>[Venue]</dd></div>
+        </dl>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="venue center">
+  <div class="wrap">
+    <p class="eyebrow">Venue</p>
+    <h2>[Venue Name]</h2>
+    <p class="address">[Street address], [City], [State] [PIN]</p>
+    <p>[Date] &middot; [Time]</p>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=[Venue+Name+City]" target="_blank" rel="noopener">View location <span class="arrow">&rarr;</span></a>
+  </div>
+</section>
+
+<section class="closing center">
+  <div class="wrap">
+    <hr class="rule">
+    <h2>We cannot wait to celebrate with you</h2>
+    <p>[A closing line, e.g. Your presence would make the day complete.]</p>
+    <p class="date-line" style="font-size:1.1rem">[Date]</p>
+    <a class="top-link" href="#top">Back to top &uarr;</a>
+  </div>
+</section>
+
+<footer>[Partner One] &amp; [Partner Two] &middot; [Year]</footer>
+
+<script>
+  // EDIT: set the wedding date and time, including the UTC offset.
+  const WEDDING_DATE = new Date("2027-02-14T18:00:00+05:30");
+
+  const pad = n => String(n).padStart(2, "0");
+
+  function tick() {
+    const diff = WEDDING_DATE - new Date();
+    if (diff <= 0) {
+      ["d", "h", "m", "s"].forEach(id => document.getElementById(id).textContent = "00");
+      return;
+    }
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+    document.getElementById("d").textContent = pad(days);
+    document.getElementById("h").textContent = pad(hours);
+    document.getElementById("m").textContent = pad(mins);
+    document.getElementById("s").textContent = pad(secs);
+  }
+
+  document.getElementById("date-line").textContent = WEDDING_DATE.toLocaleString("en-IN", {
+    weekday: "long", day: "numeric", month: "long", year: "numeric",
+    hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata"
+  });
+
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
